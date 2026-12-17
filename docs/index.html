@@ -11,7 +11,8 @@
 <style>
 :root{color-scheme:light dark;
   --bg:light-dark(#ffffff,#121614);--ink:light-dark(#1b2430,#e6ebe8);--muted:light-dark(#5a6572,#9aa7a0);
-  --green:#2e6b47;--green-ink:light-dark(#2e6b47,#8cc4a2);--soft:light-dark(#f3f6f4,#1b221e);--line:light-dark(#dfe5e1,#2a332e);
+  --brand1:#7ac176;--brand2:#59c2e0;
+  --green:#1d7a60;--green-ink:light-dark(#1d7a60,#7fd0b6);--soft:light-dark(#f3f6f4,#1b221e);--line:light-dark(#dfe5e1,#2a332e);
   --card:#ffffff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -54,7 +55,7 @@ h1 small{display:block;font-size:.58em;font-weight:600;color:var(--muted);margin
 .cmp-line{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);transform:translateX(-1.5px);pointer-events:none}
 .cmp-tag{position:absolute;top:8px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff}
 .cmp-tag.l{left:8px}.cmp-tag.r{right:8px}
-.cmp input{width:100%;margin:12px 0 0;accent-color:#2e6b47;height:28px}
+.cmp input{width:100%;margin:12px 0 0;accent-color:#1d7a60;height:28px}
 .cap{color:var(--muted);font-size:15px;margin:12px auto 0;max-width:900px;text-align:center}
 
 /* nav */
@@ -121,6 +122,33 @@ pre{background:var(--soft);border-radius:12px;padding:18px;font-size:14px;line-h
 footer{margin-top:60px;padding:30px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
 footer p{margin:4px 0}
 
+/* scroll-driven intro (enabled by JS; hidden without JS or with reduced motion) */
+#intro{display:none}
+body.has-intro #intro{display:block;height:340vh}
+.ist{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;color:#eef4f1;background:
+  radial-gradient(60% 50% at 16% 6%,rgba(122,193,118,.17),transparent 62%),
+  radial-gradient(55% 45% at 86% 92%,rgba(89,194,224,.15),transparent 62%),#0c1413}
+.iprog{position:absolute;top:0;left:0;height:3px;width:100%;transform:scaleX(var(--p,0));transform-origin:0 50%;background:linear-gradient(90deg,var(--brand1),var(--brand2))}
+.iskip{position:absolute;top:14px;right:16px;color:#dfeae5;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;text-decoration:none;z-index:2}
+.iskip:hover{background:rgba(255,255,255,.18);color:#fff}
+.iwrap{width:min(1020px,92vw)}
+.ihead{text-align:center;margin:0 0 20px;min-height:96px;position:relative}
+.ihead>div{position:absolute;inset:0;opacity:0;transform:translateY(10px);display:grid;align-content:center;gap:6px}
+.ihead b{font-size:clamp(21px,3vw,33px);font-weight:700;line-height:1.28}
+.ihead>div>span{color:#a9bdb6;font-size:clamp(13.5px,1.6vw,17px)}
+.grad{background:linear-gradient(90deg,var(--brand1),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.iview{position:relative;aspect-ratio:4/3;width:min(100%,80vh);margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 22px 70px rgba(0,0,0,.55)}
+.iview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.iview .best{clip-path:inset(0 calc(100% - var(--sw,0%)) 0 0)}
+.iline{position:absolute;top:0;bottom:0;left:var(--sw,0%);width:3px;margin-left:-1.5px;background:linear-gradient(180deg,var(--brand1),var(--brand2));box-shadow:0 0 14px rgba(89,194,224,.75)}
+.itag{position:absolute;bottom:10px;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.68);color:#fff;opacity:0;transition:opacity .3s}
+.itag.l{left:10px;border:1px solid rgba(122,193,118,.6)}
+.itag.r{right:10px;border:1px solid rgba(255,120,120,.45)}
+.icue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;color:#cfe0da;font-size:12.5px;letter-spacing:.14em;transition:opacity .4s}
+.icue i{width:10px;height:10px;border-right:2px solid var(--brand2);border-bottom:2px solid var(--brand1);transform:rotate(45deg);animation:cue 1.5s infinite}
+@keyframes cue{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.35}50%{transform:rotate(45deg) translate(4px,4px);opacity:1}}
+@media (max-width:640px){body.has-intro #intro{height:300vh}.ihead{min-height:118px}.itag{font-size:11px;padding:3px 9px}}
+
 /* motion: scroll reveal (JS adds .rv; without JS everything stays visible) */
 @media (prefers-reduced-motion:no-preference){
   .rv{opacity:0;transform:translateY(16px)}
@@ -137,7 +165,7 @@ nav a[aria-current]{color:var(--ink);background:var(--soft)}
 .sfield{position:relative;height:340px;border-radius:8px;background:#eef2ef;overflow:hidden}
 .sdot{position:absolute;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);transition:left .9s cubic-bezier(.3,.7,.2,1),top .9s cubic-bezier(.3,.7,.2,1)}
 .sdot.t{background:transparent;border:2.5px solid #6b7680}
-.sdot.c{background:#2e6b47}
+.sdot.c{background:#1d7a60}
 .sbox{position:absolute;border:1.5px dashed #c8d1ca;border-radius:10px;opacity:0;transition:opacity .5s;text-align:center}
 .sbox b{display:block;margin-top:7px;font-size:13.5px}
 .sbox .vs{display:block;font-size:12.5px;font-weight:700;color:#b45309}
@@ -158,7 +186,7 @@ nav a[aria-current]{color:var(--ink);background:var(--soft)}
 .rrow .lb{font-size:13.5px;font-weight:600;white-space:nowrap}
 .rbarw{position:relative;height:16px}
 .rbar{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
-.w1{background:#2e6b47}.w3{background:#79a98c}.w5{background:#c2ccc4}
+.w1{background:#1d7a60}.w3{background:#82b9a4}.w5{background:#c2ccc4}
 .rrow .vals{font-size:12.5px;color:#5a6572;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rrow .vals b{color:#1b2430}
 @keyframes rflash{0%{background:#f0dfbe}100%{background:#f3f6f4}}
@@ -169,7 +197,30 @@ nav a[aria-current]{color:var(--ink);background:var(--soft)}
 </head>
 <body>
 
-<header>
+<div id="intro">
+  <div class="ist">
+    <div class="iprog"></div>
+    <a class="iskip" href="#top" id="iskip">Skip intro ↓</a>
+    <div class="iwrap">
+      <div class="ihead" aria-live="off">
+        <div data-a="0"    data-b="0.18"><b>Same scene. Two synthetic training sets.</b><span>generated by the same model, under two different settings</span></div>
+        <div data-a="0.21" data-b="0.56"><b>Green is a correct detection. Red is an error.</b><span>a YOLOv8m trained from scratch on each set, tested on real COCO</span></div>
+        <div data-a="0.59" data-b="0.8"><b>Telling the two sets apart used to cost 26 hours of training.</b><span>1.3 h per candidate pool, 20 pools</span></div>
+        <div data-a="0.83" data-b="1.2"><b><span class="grad">CCDM</span> ranks them in 12.7 minutes. No training.</b><span>keep scrolling for the paper ↓</span></div>
+      </div>
+      <div class="iview">
+        <img src="static/images/intro_worst.jpg" alt="Detections of a YOLOv8m trained on the worst synthetic pool: mostly red errors">
+        <img class="best" src="static/images/intro_best.jpg" alt="Detections of a YOLOv8m trained on the best synthetic pool: mostly green true positives">
+        <div class="iline"></div>
+        <span class="itag l">best pool &middot; mAP 0.194</span>
+        <span class="itag r">worst pool &middot; mAP 0.111</span>
+      </div>
+    </div>
+    <div class="icue" id="icue">SCROLL<i></i></div>
+  </div>
+</div>
+
+<header id="top">
   <div class="wrap">
     <div class="logos">
       <span><img src="static/images/gengenai.png" alt="GenGenAI"></span>
@@ -405,8 +456,46 @@ nav a[aria-current]{color:var(--ink);background:var(--soft)}
       set(v); r.value = v;
       requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    const tio = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { tio.disconnect(); requestAnimationFrame(tick); }
+    }, { threshold: 0.3 });
+    tio.observe(document.querySelector('.teaser'));
     ['pointerdown', 'keydown', 'input'].forEach(ev => r.addEventListener(ev, () => { auto = false; }, { once: true }));
+  }
+
+  /* scroll-driven intro */
+  const intro = document.getElementById('intro');
+  if (intro && !noMotion) {
+    document.body.classList.add('has-intro');
+    const heads = [...intro.querySelectorAll('.ihead > div')];
+    const view = intro.querySelector('.iview'), prog = intro.querySelector('.iprog');
+    const tags = [...intro.querySelectorAll('.itag')], cue = document.getElementById('icue'), line = intro.querySelector('.iline');
+    let tick2 = false;
+    const upd = () => {
+      tick2 = false;
+      const run = intro.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, (scrollY - intro.offsetTop) / run));
+      prog.style.transform = `scaleX(${p})`;
+      const sw = Math.min(1, Math.max(0, (p - 0.21) / 0.35));
+      view.style.setProperty('--sw', (sw * 100) + '%');
+      tags.forEach(t => t.style.opacity = (sw > 0.02 && p < 0.95) ? 1 : 0);
+      line.style.opacity = (sw > 0.01 && sw < 0.995) ? 1 : 0;
+      heads.forEach(el => {
+        const a = +el.dataset.a, b = +el.dataset.b, e = 0.045;
+        let o = 0;
+        if (p >= a && p <= b) o = Math.min(1, a === 0 ? 1 : (p - a) / e, (b - p) / e);
+        el.style.opacity = o;
+        el.style.transform = `translateY(${(1 - o) * 10}px)`;
+      });
+      cue.style.opacity = p < 0.04 ? 1 : 0;
+    };
+    addEventListener('scroll', () => { if (!tick2) { tick2 = true; requestAnimationFrame(upd); } }, { passive: true });
+    addEventListener('resize', upd);
+    upd();
+    document.getElementById('iskip').addEventListener('click', e => {
+      e.preventDefault();
+      scrollTo({ top: intro.offsetHeight, behavior: 'auto' });
+    });
   }
 
   /* scroll reveal (classes added here, so the page is fully visible without JS) */
