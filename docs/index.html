@@ -137,17 +137,17 @@ body.has-intro #intro{display:block;height:340vh}
 .ihead b{font-size:clamp(21px,3vw,33px);font-weight:700;line-height:1.28}
 .ihead>div>span{color:#a9bdb6;font-size:clamp(13.5px,1.6vw,17px)}
 .grad{background:linear-gradient(90deg,var(--brand1),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.iview{position:relative;aspect-ratio:4/3;width:min(100%,80vh);margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 22px 70px rgba(0,0,0,.55)}
-.iview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.iview .best{clip-path:inset(0 calc(100% - var(--sw,0%)) 0 0)}
-.iline{position:absolute;top:0;bottom:0;left:var(--sw,0%);width:3px;margin-left:-1.5px;background:linear-gradient(180deg,var(--brand1),var(--brand2));box-shadow:0 0 14px rgba(89,194,224,.75)}
-.itag{position:absolute;bottom:10px;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.68);color:#fff;opacity:0;transition:opacity .3s}
-.itag.l{left:10px;border:1px solid rgba(122,193,118,.6)}
-.itag.r{right:10px;border:1px solid rgba(255,120,120,.45)}
+.icv{position:relative}
+#cv{display:block;width:100%;border-radius:14px}
+.scorebig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;opacity:0;transition:opacity .45s;pointer-events:none}
+.scorebig b{display:block;font-size:clamp(34px,6vw,64px);font-weight:700}
+.scorebig span{color:#a9bdb6;font-size:clamp(14px,1.8vw,18px)}
+.ileg{display:flex;gap:20px;justify-content:center;margin-top:12px;color:#9fb5ad;font-size:13.5px;flex-wrap:wrap}
+.ileg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .icue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;color:#cfe0da;font-size:12.5px;letter-spacing:.14em;transition:opacity .4s}
 .icue i{width:10px;height:10px;border-right:2px solid var(--brand2);border-bottom:2px solid var(--brand1);transform:rotate(45deg);animation:cue 1.5s infinite}
 @keyframes cue{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.35}50%{transform:rotate(45deg) translate(4px,4px);opacity:1}}
-@media (max-width:640px){body.has-intro #intro{height:300vh}.ihead{min-height:118px}.itag{font-size:11px;padding:3px 9px}}
+@media (max-width:640px){body.has-intro #intro{height:300vh}.ihead{min-height:118px}}
 
 /* motion: scroll reveal (JS adds .rv; without JS everything stays visible) */
 @media (prefers-reduced-motion:no-preference){
@@ -157,25 +157,9 @@ body.has-intro #intro{display:block;height:340vh}
 nav a[aria-current]{color:var(--ink);background:var(--soft)}
 .tab[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 
-/* strata demo (method) — fixed light palette: it sits on an always-white card, like .axes */
-.strata{background:var(--card);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:14px;margin:22px 0;color:#1b2430}
-.strata .bar{display:flex;gap:6px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
-.strata .tab,.rank .tab{color:#1b2430;border-color:#dfe5e1}
-.strata .tab[aria-pressed=true],.rank .tab[aria-pressed=true]{color:#fff;border-color:var(--green)}
-.sfield{position:relative;height:340px;border-radius:8px;background:#eef2ef;overflow:hidden}
-.sdot{position:absolute;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);transition:left .9s cubic-bezier(.3,.7,.2,1),top .9s cubic-bezier(.3,.7,.2,1)}
-.sdot.t{background:transparent;border:2.5px solid #6b7680}
-.sdot.c{background:#1d7a60}
-.sbox{position:absolute;border:1.5px dashed #c8d1ca;border-radius:10px;opacity:0;transition:opacity .5s;text-align:center}
-.sbox b{display:block;margin-top:7px;font-size:13.5px}
-.sbox .vs{display:block;font-size:12.5px;font-weight:700;color:#b45309}
-.sdiv{position:absolute;left:8%;right:8%;top:53%;border-top:1.5px dashed #c8d1ca;opacity:0;transition:opacity .5s}
-.sgap{position:absolute;left:50%;top:7%;transform:translateX(-50%);font-size:13px;font-weight:700;background:#fff;border:1px solid #dfe5e1;padding:3px 10px;border-radius:999px;transition:opacity .5s;white-space:nowrap}
-.slegend{display:flex;gap:18px;justify-content:center;margin-top:10px;color:#5a6572;font-size:14px;flex-wrap:wrap;text-align:center}
-.slegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.sread{text-align:center;color:#5a6572;font-size:14px;line-height:1.5;margin:8px auto 0;max-width:760px;min-height:42px}
-@media (max-width:640px){.sfield{height:300px}.sdot{width:10px;height:10px}.sbox b{font-size:12px}.sbox .vs{font-size:11px}}
-@media (prefers-reduced-motion:reduce){.sdot,.sbox,.sgap,.sdiv{transition:none}}
+/* tabs inside the white result card */
+.rank .tab{color:#1b2430;border-color:#dfe5e1}
+.rank .tab[aria-pressed=true]{color:#fff;border-color:var(--green)}
 
 /* ranking widget (results) — fixed light palette on the always-white card */
 .rank{background:var(--card);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:18px;margin:26px 0;color:#1b2430}
@@ -204,18 +188,16 @@ nav a[aria-current]{color:var(--ink);background:var(--soft)}
     <a class="iskip" href="#top" id="iskip">Skip intro ↓</a>
     <div class="iwrap">
       <div class="ihead" aria-live="off">
-        <div data-a="0"    data-b="0.18"><b>Same scene. Two synthetic training sets.</b><span>generated by the same model, under two different settings</span></div>
-        <div data-a="0.21" data-b="0.56"><b>Green is a correct detection. Red is an error.</b><span>a YOLOv8m trained from scratch on each set, tested on real COCO</span></div>
-        <div data-a="0.59" data-b="0.8"><b>Telling the two sets apart used to cost 26 hours of training.</b><span>1.3 h per candidate pool, 20 pools</span></div>
-        <div data-a="0.83" data-b="1.2"><b><span class="grad">CCDM</span> ranks them in 12.7 minutes. No training.</b><span>keep scrolling for the paper ↓</span></div>
+        <div data-a="0"    data-b="0.13"><b>Ten thousand synthetic images.<br>Are they any good?</b><span>you cannot look at them one by one</span></div>
+        <div data-a="0.17" data-b="0.40"><b>A global metric sees two clouds. One number.</b><span>FID: &ldquo;looks close enough&rdquo; &mdash; what each image contains is invisible</span></div>
+        <div data-a="0.46" data-b="0.74"><b><span class="grad">CCDM</span> groups images by what is in them.</b><span>solo &middot; few &middot; crowded &mdash; the candidate over-fills solo and starves crowded</span></div>
+        <div data-a="0.80" data-b="1.2"><b>One honest score. No training.</b><span>ranks 20 training sets like a trained detector &middot; &rho; = 0.976 &middot; keep scrolling &darr;</span></div>
       </div>
-      <div class="iview">
-        <img src="static/images/intro_worst.jpg" alt="Detections of a YOLOv8m trained on the worst synthetic pool: mostly red errors">
-        <img class="best" src="static/images/intro_best.jpg" alt="Detections of a YOLOv8m trained on the best synthetic pool: mostly green true positives">
-        <div class="iline"></div>
-        <span class="itag l">best pool &middot; mAP 0.194</span>
-        <span class="itag r">worst pool &middot; mAP 0.111</span>
+      <div class="icv">
+        <canvas id="cv" aria-hidden="true"></canvas>
+        <div class="scorebig" id="scorebig"><b class="grad">CCDM 0.0124</b><span>12.7 min per candidate &middot; trained ranking: 26 h</span></div>
       </div>
+      <div class="ileg"><span><i style="border:2px solid #93a7a0"></i>target images</span><span><i style="background:linear-gradient(90deg,var(--brand1),var(--brand2))"></i>candidate images</span></div>
     </div>
     <div class="icue" id="icue">SCROLL<i></i></div>
   </div>
@@ -292,18 +274,6 @@ nav a[aria-current]{color:var(--ink);background:var(--soft)}
   <h2>Method: Conditional-Composition Domain Match</h2>
   <figure class="fig"><img src="static/images/method.png" alt="Diagram comparing FID, MMD and CCDM: FID fits one Gaussian per set, MMD compares kernel embeddings globally, CCDM compares within metadata strata and adds a JSD penalty on stratum proportions">
     <figcaption><b>(a) FID</b> and <b>(b) MMD</b> compare the two sets globally. <b>(c) CCDM</b> compares appearance within metadata strata and adds a penalty for mismatched stratum proportions.</figcaption></figure>
-  <div class="strata" id="strata">
-    <div class="bar" role="group" aria-label="Comparison mode">
-      <button class="tab" id="sm-g" type="button" aria-pressed="true">One global comparison</button>
-      <button class="tab" id="sm-s" type="button" aria-pressed="false">CCDM: compare within strata</button>
-    </div>
-    <div class="sfield" id="sfield" aria-hidden="true"></div>
-    <div class="slegend">
-      <span><i style="border:2.5px solid var(--muted)"></i>target images</span>
-      <span><i style="background:var(--green)"></i>candidate images</span>
-    </div>
-    <p class="sread" id="sread">A global metric sees two clouds and returns one number.</p>
-  </div>
   <ol class="steps">
     <li><i>1</i><div><b>Stratify</b> candidate and target images by per-image metadata: object count × box scale (× dominant class).</div></li>
     <li><i>2</i><div><b>Match appearance within strata</b> using any base distance (FID, KID, MMD-RBF, …), weighted by stratum size.</div></li>
@@ -464,23 +434,42 @@ nav a[aria-current]{color:var(--ink);background:var(--soft)}
     ['pointerdown', 'keydown', 'input'].forEach(ev => r.addEventListener(ev, () => { auto = false; }, { once: true }));
   }
 
-  /* scroll-driven intro */
+  /* scroll-driven intro: particle choreography */
   const intro = document.getElementById('intro');
   if (intro && !noMotion) {
     document.body.classList.add('has-intro');
     const heads = [...intro.querySelectorAll('.ihead > div')];
-    const view = intro.querySelector('.iview'), prog = intro.querySelector('.iprog');
-    const tags = [...intro.querySelectorAll('.itag')], cue = document.getElementById('icue'), line = intro.querySelector('.iline');
-    let tick2 = false;
+    const prog = intro.querySelector('.iprog'), cue = document.getElementById('icue');
+    const scorebig = document.getElementById('scorebig');
+    const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+    const DPR = Math.min(2, devicePixelRatio || 1);
+    let Wp = 0, Hp = 0;
+    const fit = () => {
+      const w = cv.clientWidth, h = Math.round(Math.min(innerHeight * 0.56, w * 0.62));
+      cv.style.height = h + 'px'; cv.width = w * DPR; cv.height = h * DPR; Wp = w; Hp = h;
+    };
+    const N = 320, P = [];
+    const rnd = (sd => () => (sd = (sd * 16807) % 2147483647) / 2147483647)(123457);
+    const mixc = t => {
+      const a = [122, 193, 118], b2 = [89, 194, 224];
+      return `rgb(${a.map((v, i) => Math.round(v + (b2[i] - v) * t)).join(',')})`;
+    };
+    const pickS = (r2, pr) => { let acc = 0; for (let k = 0; k < 3; k++) { acc += pr[k]; if (r2 < acc) return k; } return 2; };
+    for (let i = 0; i < N; i++) {
+      const cand = i < N * 0.52;
+      P.push({ cand, strat: pickS(rnd(), cand ? [0.55, 0.35, 0.10] : [0.30, 0.45, 0.25]),
+               a: rnd() * Math.PI * 2, r: Math.pow(rnd(), 0.5), sp: 0.25 + rnd() * 0.7,
+               j1: rnd(), j2: rnd(), g1: rnd(), g2: rnd(), col: mixc(rnd()), ph: rnd() * Math.PI * 2 });
+    }
+    const smo = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+    const cells = k => ({ x: (0.06 + k * 0.32) * Wp, w: 0.28 * Wp });
+    let p = 0, tick2 = false;
     const upd = () => {
       tick2 = false;
       const run = intro.offsetHeight - innerHeight;
-      const p = Math.min(1, Math.max(0, (scrollY - intro.offsetTop) / run));
+      p = Math.min(1, Math.max(0, (scrollY - intro.offsetTop) / run));
       prog.style.transform = `scaleX(${p})`;
-      const sw = Math.min(1, Math.max(0, (p - 0.21) / 0.35));
-      view.style.setProperty('--sw', (sw * 100) + '%');
-      tags.forEach(t => t.style.opacity = (sw > 0.02 && p < 0.95) ? 1 : 0);
-      line.style.opacity = (sw > 0.01 && sw < 0.995) ? 1 : 0;
+      cue.style.opacity = p < 0.04 ? 1 : 0;
       heads.forEach(el => {
         const a = +el.dataset.a, b = +el.dataset.b, e = 0.045;
         let o = 0;
@@ -488,11 +477,61 @@ nav a[aria-current]{color:var(--ink);background:var(--soft)}
         el.style.opacity = o;
         el.style.transform = `translateY(${(1 - o) * 10}px)`;
       });
-      cue.style.opacity = p < 0.04 ? 1 : 0;
+      scorebig.style.opacity = p > 0.86 ? 1 : 0;
     };
     addEventListener('scroll', () => { if (!tick2) { tick2 = true; requestAnimationFrame(upd); } }, { passive: true });
-    addEventListener('resize', upd);
-    upd();
+    addEventListener('resize', () => { fit(); upd(); });
+    const draw = now => {
+      requestAnimationFrame(draw);
+      if (document.hidden) return;
+      if (!Wp) fit();
+      if (p > 0.995 && scrollY > intro.offsetHeight) return;   // 인트로를 지나면 그리기 중단
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, Wp, Hp);
+      const t = now / 1000;
+      const s1 = smo((p - 0.13) / 0.13), s2 = smo((p - 0.43) / 0.13), s3 = smo((p - 0.79) / 0.10);
+      if (s2 > 0.02 && s3 < 0.98) {
+        ctx.globalAlpha = s2 * (1 - s3);
+        const names = ['solo (1 obj)', 'few (2–5)', 'crowded (≥6)'];
+        const t_ = [30, 45, 25], c_ = [55, 35, 10];
+        for (let k = 0; k < 3; k++) {
+          const c = cells(k);
+          ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.setLineDash([6, 6]); ctx.lineWidth = 1.4;
+          ctx.strokeRect(c.x, Hp * 0.14, c.w, Hp * 0.78); ctx.setLineDash([]);
+          ctx.fillStyle = '#cfe0da'; ctx.font = '600 12.5px "Noto Sans"'; ctx.textAlign = 'center';
+          ctx.fillText(names[k], c.x + c.w / 2, Hp * 0.11);
+          ctx.fillStyle = Math.abs(t_[k] - c_[k]) >= 15 ? '#e3a03c' : '#9fb5ad';
+          ctx.fillText(`${t_[k]}% vs ${c_[k]}%`, c.x + c.w / 2, Hp * 0.99);
+        }
+        ctx.globalAlpha = 1;
+      }
+      for (const q of P) {
+        const swA = 0.40 + 0.16 * Math.sin(q.ph + t * q.sp);
+        const ang = q.a + t * q.sp * (q.cand ? 0.6 : -0.6);
+        const sx = Wp * 0.5 + Math.cos(ang) * swA * Wp * 0.42 * q.r;
+        const sy = Hp * 0.5 + Math.sin(ang) * swA * Hp * 0.44 * q.r;
+        const cx = (q.cand ? 0.60 : 0.36) * Wp + (q.j1 - 0.5) * Wp * 0.22;
+        const cyy = 0.52 * Hp + (q.j2 - 0.5) * Hp * 0.52;
+        const cell = cells(q.strat);
+        const gx = cell.x + 6 + q.g1 * (cell.w - 12);
+        const gy = (q.cand ? 0.60 : 0.22) * Hp + q.g2 * Hp * 0.18;
+        const px = Wp * 0.5 + (q.j1 - 0.5) * 8, py = Hp * 0.47 + (q.j2 - 0.5) * 8;
+        let x = sx + (cx - sx) * s1, y = sy + (cyy - sy) * s1;
+        x += (gx - x) * s2; y += (gy - y) * s2;
+        x += (px - x) * s3; y += (py - y) * s3;
+        ctx.globalAlpha = 1 - smo((p - 0.86) / 0.10);
+        if (q.cand) { ctx.fillStyle = q.col; ctx.beginPath(); ctx.arc(x, y, 3.1, 0, 7); ctx.fill(); }
+        else { ctx.strokeStyle = '#93a7a0'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, 2.9, 0, 7); ctx.stroke(); }
+        ctx.globalAlpha = 1;
+      }
+      if (s1 > 0.5 && s2 < 0.4) {
+        ctx.globalAlpha = Math.min(s1, 1 - s2 / 0.4);
+        ctx.fillStyle = '#9fb5ad'; ctx.font = '600 13px "Noto Sans"'; ctx.textAlign = 'center';
+        ctx.fillText('target', Wp * 0.36, Hp * 0.10); ctx.fillText('candidate', Wp * 0.60, Hp * 0.10);
+        ctx.globalAlpha = 1;
+      }
+    };
+    fit(); upd(); requestAnimationFrame(draw);
     document.getElementById('iskip').addEventListener('click', e => {
       e.preventDefault();
       scrollTo({ top: intro.offsetHeight, behavior: 'auto' });
@@ -500,7 +539,7 @@ nav a[aria-current]{color:var(--ink);background:var(--soft)}
   }
 
   /* scroll reveal (classes added here, so the page is fully visible without JS) */
-  const rvEls = document.querySelectorAll('.fig,.axes>div,.modes>div,.steps li,.stat,.two>*,.strata,.rank');
+  const rvEls = document.querySelectorAll('.fig,.axes>div,.modes>div,.steps li,.stat,.two>*,.rank');
   rvEls.forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', (i % 3) * 90 + 'ms'); });
   const rvIO = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); }
@@ -534,62 +573,6 @@ nav a[aria-current]{color:var(--ink);background:var(--soft)}
     }), { threshold: 0.6 });
     io.observe(el);
   });
-
-  /* strata demo: global comparison vs CCDM strata */
-  {
-    const field = document.getElementById('sfield'), read = document.getElementById('sread');
-    const bG = document.getElementById('sm-g'), bS = document.getElementById('sm-s');
-    const T = [5, 7, 4], C = [9, 5, 2], NAME = ['solo (1 obj)', 'few (2–5)', 'crowded (≥6)'];
-    const dots = [];
-    [['t', T], ['c', C]].forEach(([set_, counts]) => counts.forEach((n, k) => {
-      for (let j = 0; j < n; j++) dots.push({ set: set_, k, j });
-    }));
-    const boxes = NAME.map((nm, k) => {
-      const d = document.createElement('div'); d.className = 'sbox';
-      d.style.cssText = `left:${3.5 + k * 31.8}%;width:29.4%;top:13%;height:77%`;
-      d.innerHTML = `<b>${nm}</b><span class="vs">${T[k]} vs ${C[k]}</span>`;
-      field.appendChild(d); return d;
-    });
-    const divLine = document.createElement('div'); divLine.className = 'sdiv'; field.appendChild(divLine);
-    const gap = document.createElement('div'); gap.className = 'sgap';
-    gap.textContent = 'one global distance, composition invisible'; field.appendChild(gap);
-    const els = dots.map(d => {
-      const e = document.createElement('div'); e.className = 'sdot ' + d.set; field.appendChild(e); return e;
-    });
-    const GA = 2.39996;
-    const place = mode => {
-      dots.forEach((d, i) => {
-        let x, y;
-        if (mode === 'g') {
-          const grp = dots.filter(q => q.set === d.set), gi = grp.indexOf(d);
-          const rad = Math.sqrt((gi + .6) / grp.length), a = gi * GA;
-          const cx = d.set === 't' ? 36 : 61, cy = d.set === 't' ? 47 : 55;
-          x = cx + 15 * rad * Math.cos(a); y = cy + 30 * rad * Math.sin(a);
-        } else {
-          const col = d.j % 5, row = Math.floor(d.j / 5);
-          x = 3.5 + d.k * 31.8 + 5.2 + col * 4.9;
-          y = d.set === 't' ? 36 + row * 9 : 62 + row * 9;
-        }
-        els[i].style.left = x + '%'; els[i].style.top = y + '%';
-      });
-      boxes.forEach(b => b.style.opacity = mode === 's' ? 1 : 0);
-      divLine.style.opacity = mode === 's' ? 1 : 0;
-      gap.style.opacity = mode === 'g' ? 1 : 0;
-      bG.setAttribute('aria-pressed', mode === 'g'); bS.setAttribute('aria-pressed', mode === 's');
-      read.textContent = mode === 'g'
-        ? 'A global metric sees two clouds and returns one number.'
-        : 'Same dots, grouped by object count: the candidate over-fills solo (9 vs 5) and starves crowded (2 vs 4). CCDM compares inside each box and charges for the mismatch.';
-    };
-    place('g');
-    let touched = false;
-    bG.addEventListener('click', () => { touched = true; place('g'); });
-    bS.addEventListener('click', () => { touched = true; place('s'); });
-    const sIO = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return; sIO.disconnect();
-      setTimeout(() => { if (!touched) place('s'); }, noMotion ? 0 : 1100);
-    }), { threshold: 0.55 });
-    sIO.observe(field);
-  }
 
   /* ranking widget: trained mAP order vs CCDM order, FLIP animated */
   {
