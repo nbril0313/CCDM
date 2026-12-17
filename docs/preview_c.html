@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCDM intro preview C — split-screen duel</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand1:#7ac176;--brand2:#59c2e0;--bad:#e05d5d}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Noto Sans",system-ui,sans-serif;background:#0c1413;color:#eef4f1}
+#intro{height:460vh}
+.ist{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:
+ radial-gradient(60% 50% at 14% 6%,rgba(122,193,118,.15),transparent 62%),
+ radial-gradient(55% 45% at 88% 94%,rgba(89,194,224,.13),transparent 62%),#0c1413}
+.iprog{position:absolute;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--brand1),var(--brand2));z-index:3}
+.pv{position:absolute;top:14px;left:16px;font-size:12px;letter-spacing:.14em;color:#9fb5ad;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 12px}
+.iskip{position:absolute;top:14px;right:16px;color:#dfeae5;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;text-decoration:none;z-index:3}
+.iskip:hover{background:rgba(255,255,255,.18)}
+.iwrap{width:min(1140px,94vw)}
+.scores{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-bottom:14px}
+.score{display:flex;gap:14px;align-items:baseline;justify-content:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 16px}
+.score .nm{font-size:12.5px;letter-spacing:.1em;color:#9fb5ad;font-weight:700}
+.score b{font-size:clamp(20px,2.6vw,30px);font-variant-numeric:tabular-nums;transition:transform .18s}
+.score b.pop{transform:scale(1.25)}
+.score .ok{color:#7ddc8f}.score .ng{color:var(--bad)}
+.score small{font-size:12px;color:#9fb5ad;margin-left:2px}
+.vs{font-weight:700;font-size:clamp(16px,2vw,22px);background:linear-gradient(90deg,var(--brand1),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}
+.win{position:relative;aspect-ratio:4/3;max-height:56vh;width:100%;overflow:hidden;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.strip{display:grid;grid-auto-rows:100%;height:100%;transition:transform .55s cubic-bezier(.2,.75,.2,1)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.tagl{position:absolute;top:8px;left:8px;font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:999px;background:rgba(0,0,0,.66)}
+.win.wst .tagl{border:1px solid rgba(224,93,93,.6)}
+.win.bst .tagl{border:1px solid rgba(122,193,118,.6)}
+.round{ text-align:center;color:#9fb5ad;font-size:13px;letter-spacing:.16em;margin-top:12px;min-height:20px}
+.ohead{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(6,12,10,.78);z-index:2;transition:opacity .4s;padding:0 20px}
+.ohead b{display:block;font-size:clamp(23px,3.4vw,38px);line-height:1.3}
+.ohead>div>span{color:#a9bdb6;font-size:clamp(14px,1.7vw,17px)}
+.grad{background:linear-gradient(90deg,var(--brand1),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fin .big{display:flex;gap:26px;justify-content:center;align-items:baseline;margin:14px 0 10px;font-variant-numeric:tabular-nums}
+.fin .big div{font-size:clamp(26px,4.4vw,52px);font-weight:700}
+.fin .big .w{color:var(--bad)}.fin .big .b{color:#7ddc8f}
+.icue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;color:#cfe0da;font-size:12.5px;letter-spacing:.14em;transition:opacity .4s;z-index:3}
+.icue i{width:10px;height:10px;border-right:2px solid var(--brand2);border-bottom:2px solid var(--brand1);transform:rotate(45deg);animation:cue 1.5s infinite}
+@keyframes cue{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.35}50%{transform:rotate(45deg) translate(4px,4px);opacity:1}}
+#main{min-height:70vh;background:#fff;color:#1b2430;text-align:center;padding:70px 20px}
+#main img{height:52px}
+#main h1{font-size:clamp(24px,3.4vw,38px);margin:18px auto 8px;max-width:800px}
+#main p{color:#5a6572}
+@media (max-width:640px){.score{gap:8px;padding:7px 10px}.win{max-height:44vh}}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="ist">
+    <div class="iprog" id="prog"></div>
+    <span class="pv">INTRO PREVIEW C</span>
+    <a class="iskip" href="#main" id="skip">Skip ↓</a>
+
+    <div class="iwrap">
+      <div class="scores">
+        <div class="score"><span class="nm">WORST POOL</span><b class="ok" id="wok">0</b><small>hits</small><b class="ng" id="wng">0</b><small>errors</small></div>
+        <div class="vs">VS</div>
+        <div class="score"><span class="nm">BEST POOL</span><b class="ok" id="bok">0</b><small>hits</small><b class="ng" id="bng">0</b><small>errors</small></div>
+      </div>
+      <div class="duel">
+        <div class="win wst"><div class="strip" id="ws">
+          <img src="static/images/duel/w1.jpg" alt=""><img src="static/images/duel/w2.jpg" alt=""><img src="static/images/duel/w3.jpg" alt="">
+          <img src="static/images/duel/w4.jpg" alt=""><img src="static/images/duel/w5.jpg" alt=""><img src="static/images/duel/w6.jpg" alt="">
+        </div><span class="tagl">trained on the worst pool</span></div>
+        <div class="win bst"><div class="strip" id="bs">
+          <img src="static/images/duel/b1.jpg" alt=""><img src="static/images/duel/b2.jpg" alt=""><img src="static/images/duel/b3.jpg" alt="">
+          <img src="static/images/duel/b4.jpg" alt=""><img src="static/images/duel/b5.jpg" alt=""><img src="static/images/duel/b6.jpg" alt="">
+        </div><span class="tagl">trained on the best pool</span></div>
+      </div>
+      <div class="round" id="round"></div>
+    </div>
+
+    <div class="ohead" id="h0">
+      <div>
+        <b>Same scenes. Two synthetic training sets.<br>One match.</b>
+        <span>a YOLOv8m trained from scratch on each set · green = hit, red = error</span>
+      </div>
+    </div>
+    <div class="ohead fin" id="h1" style="opacity:0;pointer-events:none">
+      <div>
+        <b>Final score</b>
+        <div class="big"><div class="w">11 ✓ · 48 ✗</div><div style="font-size:clamp(16px,2vw,22px);color:#9fb5ad">vs</div><div class="b">38 ✓ · 16 ✗</div></div>
+        <b style="font-size:clamp(19px,2.6vw,30px)"><span class="grad">CCDM</span> called the winner before kickoff.</b>
+        <span>12.7 minutes, no training · Spearman ρ = 0.976 · keep scrolling ↓</span>
+      </div>
+    </div>
+
+    <div class="icue" id="cue">SCROLL<i></i></div>
+  </div>
+</div>
+
+<section id="main">
+  <img src="static/images/gengenai.png" alt="GenGenAI">
+  <h1>Training-Free Metrics for Synthetic Object Detection Data</h1>
+  <p>(preview) — the real page content starts here after the intro.</p>
+</section>
+
+<script>
+{
+  const W = [[2,12],[5,20],[7,28],[9,35],[10,42],[11,48]];
+  const B = [[7,3],[17,5],[23,8],[29,11],[34,14],[38,16]];
+  const intro=document.getElementById('intro'), prog=document.getElementById('prog');
+  const ws=document.getElementById('ws'), bs=document.getElementById('bs');
+  const els={wok:document.getElementById('wok'),wng:document.getElementById('wng'),
+             bok:document.getElementById('bok'),bng:document.getElementById('bng')};
+  const h0=document.getElementById('h0'), h1=document.getElementById('h1');
+  const cue=document.getElementById('cue'), round=document.getElementById('round');
+  let last=-1, tick=false;
+  const setN=(el,v)=>{ if(el.textContent!=String(v)){el.textContent=v;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');} };
+  const upd=()=>{
+    tick=false;
+    const run=intro.offsetHeight-innerHeight;
+    const p=Math.min(1,Math.max(0,(scrollY-intro.offsetTop)/run));
+    prog.style.transform=`scaleX(${p})`;
+    h0.style.opacity = p<0.09?1:0;
+    cue.style.opacity = p<0.04?1:0;
+    const q=Math.min(1,Math.max(0,(p-0.1)/0.72));
+    const idx=Math.min(5,Math.floor(q*6));
+    if(idx!==last){
+      last=idx;
+      ws.style.transform=`translateY(${-idx*100}%)`;
+      bs.style.transform=`translateY(${-idx*100}%)`;
+      setN(els.wok,W[idx][0]); setN(els.wng,W[idx][1]);
+      setN(els.bok,B[idx][0]); setN(els.bng,B[idx][1]);
+    }
+    round.textContent = (p>=0.09&&p<0.84)?`ROUND ${idx+1} / 6`:'';
+    const f = p>0.85;
+    h1.style.opacity=f?1:0;
+  };
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+  addEventListener('resize',upd); upd();
+  document.getElementById('skip').addEventListener('click',e=>{e.preventDefault();scrollTo({top:intro.offsetHeight,behavior:'auto'});});
+}
+</script>
+</body>
+</html>
