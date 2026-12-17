@@ -173,6 +173,7 @@ nav a[aria-current]{color:var(--ink);background:var(--soft)}
 .sgap{position:absolute;left:50%;top:7%;transform:translateX(-50%);font-size:13px;font-weight:700;background:#fff;border:1px solid #dfe5e1;padding:3px 10px;border-radius:999px;transition:opacity .5s;white-space:nowrap}
 .slegend{display:flex;gap:18px;justify-content:center;margin-top:10px;color:#5a6572;font-size:14px;flex-wrap:wrap;text-align:center}
 .slegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.sread{text-align:center;color:#5a6572;font-size:14px;line-height:1.5;margin:8px auto 0;max-width:760px;min-height:42px}
 @media (max-width:640px){.sfield{height:300px}.sdot{width:10px;height:10px}.sbox b{font-size:12px}.sbox .vs{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.sdot,.sbox,.sgap,.sdiv{transition:none}}
 
@@ -300,8 +301,8 @@ nav a[aria-current]{color:var(--ink);background:var(--soft)}
     <div class="slegend">
       <span><i style="border:2.5px solid var(--muted)"></i>target images</span>
       <span><i style="background:var(--green)"></i>candidate images</span>
-      <span id="sread">A global metric sees two clouds and returns one number.</span>
     </div>
+    <p class="sread" id="sread">A global metric sees two clouds and returns one number.</p>
   </div>
   <ol class="steps">
     <li><i>1</i><div><b>Stratify</b> candidate and target images by per-image metadata: object count × box scale (× dominant class).</div></li>
